@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package orderv1;
+
+option go_package = "example.com/order-service/pb;pb";
+
+message OrderItem {
+  string product_code = 1;
+  string name = 2;
+  float unit_price = 3;
+  int32 quantity = 4;
+}
+
+message Order {
+  string id = 1;
+  string customer_id = 2;
+  string status = 3;
+  int64 created_on = 4;
+  string restaurant_id = 5;
+  repeated OrderItem order_items = 6;
+}
+
+message CreateRequest {
+  Order order = 1;
+}
+
+message CreateResponse {
+  string id = 1;
+}
+
+message GetByIDRequest {
+  string id = 1;
+}
+
+message GetByIDResponse {
+  Order order = 1;
+}
+
+message ChangeStatusRequest {
+  string id = 1;
+  string status = 2;
+}
+
+message ChangeStatusResponse {}
+
+service OrderService {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc GetByID(GetByIDRequest) returns (GetByIDResponse);
+  rpc ChangeStatus(ChangeStatusRequest) returns (ChangeStatusResponse);
+}

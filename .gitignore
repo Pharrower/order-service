@@ -1,0 +1,6 @@
+order-service.exe
+coverage.out
+coverage.html
+
+# секреты compose (локальные значения, в репозиторий не попадают)
+.env

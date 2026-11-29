@@ -1,0 +1,7 @@
+# Наивная сборка "в лоб" — для сравнения с multi-stage (лабораторная 9)
+FROM golang:1.22
+WORKDIR /app
+COPY . .
+RUN go build -o server .
+EXPOSE 8080
+CMD ["./server"]

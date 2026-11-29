@@ -1,0 +1,10 @@
+.git
+.github
+*.exe
+coverage.out
+coverage.html
+Dockerfile.old
+order-service
+README.md
+.env
+compose.*.local.yaml
