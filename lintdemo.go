@@ -1,10 +1,9 @@
-// +build ignore
-
+// lintdemo.go — демонстрация ошибки, которую ловит golangci-lint (errcheck).
 package main
 
 import "os"
 
-// RemoveTemp — намеренная ошибка: возвращаемое значение os.Remove игнорируется
+// RemoveTemp ignore the error on purpose.
 func RemoveTemp() {
-	_ = os.Remove("tmp.txt") // errcheck: return value of os.Remove is not checked
+	os.Remove("tmp.txt") // errcheck: return value of os.Remove is not checked
 }
